@@ -8,6 +8,8 @@ Application web pour s'entraîner au solfège quand on débute le piano (notatio
 - **Fiche 4** : binaire ou ternaire (3/8, 6/8, 9/8, 12/8)
 - **Fiche 5** : le pied et les mots (« thé », « ca-fé », « ba-na-ne »)
 
+**Leçons d’improvisation** (`lecons/`) : une leçon par semaine, avec accompagnement en boucle à la main gauche, clavier interactif, exercices du jour et carnet de pratique. Semaine 1 : improviser sans fausse note.
+
 On clique sa réponse, on vérifie, et on peut écouter chaque rythme. Une version à imprimer avec corrigé est fournie : `fiches-solfege.pdf`.
 
 Un seul fichier `index.html`, sans installation. Pour l'utiliser en ligne : Settings → Pages → branche `main`.
