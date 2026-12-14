@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Semaine 1 · Improviser sans fausse note</title>
+<meta name="claude:search" content="Leçon de piano de la semaine 1 pour adulte débutante qui apprend à improviser : séance type de 30 minutes, accompagnement en boucle Do Fa Sol Do qui joue la main gauche, clavier avec les 5 notes de la pentatonique, exercices jour par jour et carnet de pratique à cocher. Style cahier de musique, crème et aubergine.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:wght@500..800&family=Nunito+Sans:wght@400;600;700;800&display=swap">
+<style>
+/* VOICE: a warm private teacher's weekly lesson sheet, encouraging and concrete
+   IDEA: a practice notebook page with a built-in backing band
+   PICTURE: a live keyboard where the 5 "safe" notes glow gold and the left-hand chord lights blue in time with the loop
+   COLOUR and TYPE: cream paper, aubergine ink, gold (safe notes), blue (left hand), coral accents; Fraunces + Nunito Sans
+   LAYOUT: dark header band, then the player+keyboard as the hero, then the week's plan, day cards, rhythm phrases, log */
+:root{color-scheme:light dark;--bg:light-dark(#FAF6EE,#17131F);--card:light-dark(#FFFDF8,#221D2F);--paper:light-dark(#F2EBDD,#2A2438);--ink:light-dark(#1F1A2E,#F3EEE4);--body:light-dark(#4A4458,#CFC7DA);--faint:light-dark(#D9CFBD,#4E4760);--coral:light-dark(#B0461F,#F0916A);--blue:light-dark(#2E5AA6,#8FB0EA);--gold:#E3A93C;--goldbg:light-dark(#F7E3B7,#3A2F17);--ok:light-dark(#2F7A4A,#7FD3A0)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 'Nunito Sans',Arial,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:'Fraunces',Georgia,serif;margin:0;line-height:1.1;text-wrap:balance}
+button,select,textarea,input{font:inherit;color:inherit}
+.band{padding:clamp(24px,4vw,56px) max(5vw,16px)}
+.wrap{max-width:1120px;margin:0 auto}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.hd{background:var(--ink);color:var(--bg)}
+.hd .k{font-weight:800;color:var(--gold);margin:0 0 6px}
+.hd h1{font-size:clamp(32px,5vw,52px);color:var(--bg)}
+.hd p.lead{max-width:62ch;margin:12px 0 0;color:light-dark(#CFC7DA,#4A4458);font-size:17px}
+.goals{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
+.goals span{background:light-dark(#2A2438,#E9E2D4);color:light-dark(#F3EEE4,#1F1A2E);border-radius:20px;padding:6px 14px;font-weight:700;font-size:14px}
+</style>
+<header class="band hd"><div class="wrap">
+<a href="../index.html" style="display:inline-flex;align-items:center;min-height:44px;color:var(--gold);font-weight:800;text-decoration:none">← Mes fiches de solfège</a>
+<p class="k">Ton parcours d’improvisation · Semaine 1 sur 16</p>
+<h1>Improviser sans fausse note</h1>
+<p class="lead">Cette semaine, la main gauche tourne en boucle sur Do – Fa – Sol – Do, et la main droite invente avec seulement 5 notes. Avec elles, aucune fausse note n’est possible : tu peux jouer librement, sans t’arrêter.</p>
+<div class="goals"><span>Accords Do · Fa · Sol à la main gauche</span><span>5 notes : Do Ré Mi Sol La</span><span>Jouer sans s’arrêter</span></div>
+</div></header>
+
+<style>
+.hero{display:grid;grid-template-columns:minmax(0,1fr);gap:18px}
+.player{background:var(--card);border-radius:22px;padding:clamp(16px,2.5vw,28px);box-shadow:0 2px 0 var(--faint)}
+.ph{display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap;align-items:baseline}
+.ph h2{font-size:clamp(24px,3vw,32px)}
+.ph p{margin:0;color:var(--body)}
+.grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:18px 0}
+.ch{border-radius:16px;background:var(--paper);padding:14px 10px;text-align:center;transition:background .15s,transform .15s}
+.ch b{display:block;font-family:'Fraunces',Georgia,serif;font-size:clamp(28px,4vw,40px)}
+.ch small{color:var(--body);font-weight:700}
+.ch.on{background:var(--blue);color:light-dark(#fff,#17131F);transform:translateY(-3px)}
+.ch.on small{color:inherit}
+.beats{display:flex;gap:6px;justify-content:center;margin-top:8px}
+.beats i{width:10px;height:10px;border-radius:5px;background:var(--faint)}
+.ch.on .beats i{background:light-dark(#9DB6E3,#3F5F96)}
+.ch.on .beats i.now{background:light-dark(#fff,#17131F)}
+.ctl{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+.btn{min-height:48px;padding:0 22px;border-radius:14px;border:0;background:var(--ink);color:var(--bg);font-weight:800;cursor:pointer;font-size:17px}
+.btn.play{background:var(--coral);color:light-dark(#fff,#17131F);min-width:150px}
+.seg{display:inline-flex;border:2px solid var(--faint);border-radius:14px;overflow:hidden}
+.seg button{min-height:44px;padding:0 14px;border:0;background:transparent;cursor:pointer;font-weight:700}
+.seg button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.tempo{display:flex;align-items:center;gap:10px;flex:1 1 220px}
+.tempo input{flex:1;accent-color:var(--coral);min-height:44px}
+.tempo output{font-weight:800;min-width:64px;white-space:nowrap}
+label.tg{display:flex;align-items:center;gap:8px;font-weight:700;min-height:44px;cursor:pointer}
+label.tg input{width:22px;height:22px;accent-color:var(--coral)}
+button:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.kb{margin-top:20px}
+.kb svg{display:block;width:100%;height:auto}
+.leg{display:flex;flex-wrap:wrap;gap:16px;font-size:14px;color:var(--body);margin-top:10px}
+.leg i{display:inline-block;width:14px;height:14px;border-radius:4px;vertical-align:-2px;margin-right:6px}
+.tip{margin:14px 0 0;background:var(--goldbg);border-radius:12px;padding:10px 14px;font-size:15px}
+.note{font-size:13px;color:var(--body);margin:10px 0 0}
+</style>
+<section class="band" style="padding-bottom:0"><div class="wrap hero">
+<div class="player" id="player">
+<div class="ph"><h2>Ton accompagnement</h2><p>La main gauche que tu dois apprendre, jouée pour toi en boucle.</p></div>
+<div class="grid" id="grid"></div>
+<div class="ctl">
+<button class="btn play" id="pb" type="button">▶ Lancer</button>
+<div class="seg" role="group" aria-label="Style d’accompagnement"><button type="button" data-st="4" aria-pressed="true">4 temps calmes</button><button type="button" data-st="3" aria-pressed="false">Valse (3 temps)</button></div>
+<div class="tempo"><label for="tp" style="font-weight:700">Tempo</label><input id="tp" type="range" min="50" max="100" step="5" value="60"><output id="tpo">60 / min</output></div>
+<label class="tg"><input type="checkbox" id="mt" checked> Tic sur chaque temps</label>
+</div>
+<div class="kb"><div id="kb"></div>
+<div class="leg"><span><i style="background:var(--gold)"></i>Main droite : les 5 notes autorisées</span><span><i style="background:var(--blue)"></i>Main gauche : l’accord du moment</span><span><i style="background:var(--faint)"></i>Fa et Si : pas cette semaine</span></div>
+<p class="tip">Touche les notes du clavier pour les entendre. Pendant que l’accompagnement tourne, essaie les notes dorées : elles sonnent bien sur tous les accords.</p>
+<p class="note">Sur ton piano numérique, tu peux aussi brancher un casque et caler le métronome intégré sur le même tempo.</p>
+</div>
+</div>
+</div></section>
+
+<style>
+.sec h2{font-size:clamp(26px,3.6vw,38px);margin-bottom:6px}
+.sec>.wrap>p{color:var(--body);margin:0 0 18px;max-width:70ch}
+.seance{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.blk{background:var(--paper);border-radius:18px;padding:16px;display:flex;flex-direction:column;gap:6px}
+.blk .m{font-family:'Fraunces',Georgia,serif;font-size:34px;font-weight:800;line-height:1}
+.blk .m small{font-size:16px;color:var(--body)}
+.blk h3{font-size:20px}
+.blk p{margin:0;color:var(--body);font-size:15px}
+.blk.imp{background:var(--goldbg)}
+@media(max-width:860px){.seance{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:480px){.seance{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band sec"><div class="wrap">
+<h2>Ta séance type (≈ 30 min)</h2>
+<p>Les mêmes 4 blocs chaque jour. Le bloc improvisation change selon le jour (voir plus bas).</p>
+<div class="seance">
+<div class="blk"><p class="m">5<small> min</small></p><h3>Échauffement</h3><p>Gamme de Do main droite puis main gauche, lentement. Puis les accords Do – Fa – Sol – Do à la main gauche.</p></div>
+<div class="blk"><p class="m">5<small> min</small></p><h3>Solfège</h3><p>Une fiche de ton appli, ou une ligne de lecture en clé de sol et en clé de fa.</p></div>
+<div class="blk"><p class="m">5<small> min</small></p><h3>Ton morceau</h3><p>Amazing Grace, main droite, en disant les mots : ca-fé | sou-pe ba-na-ne…</p></div>
+<div class="blk imp"><p class="m">15<small> min</small></p><h3>Improvisation</h3><p>Lance l’accompagnement ci-dessus et fais l’exercice du jour.</p></div>
+</div>
+</div></section>
+
+<style>
+.days{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.day{background:var(--card);border-radius:18px;padding:18px;display:flex;flex-direction:column;gap:8px;border:2px solid transparent}
+.day.done{border-color:var(--ok)}
+.day .n{font-weight:800;color:var(--coral)}
+.day h3{font-size:21px}
+.day p{margin:0;color:var(--body);font-size:15px}
+.day ul{margin:0;padding-left:20px;font-size:15px}
+.day .chk{margin-top:auto;display:flex;align-items:center;gap:8px;font-weight:700;min-height:44px;cursor:pointer}
+.day .chk input{width:22px;height:22px;accent-color:var(--ok)}
+@media(max-width:860px){.days{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:560px){.days{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band sec" style="background:var(--paper)"><div class="wrap">
+<h2>Les exercices de la semaine</h2>
+<p>Un nouveau défi chaque jour, en 15 minutes. Si un jour est difficile, refais-le le lendemain : il n’y a pas de retard possible.</p>
+<div class="days" id="days"></div>
+</div></section>
+
+<style>
+.phr{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.ph1{background:var(--card);border-radius:16px;padding:14px 16px}
+.ph1 b{font-family:'Fraunces',Georgia,serif;font-size:22px;display:block}
+.ph1 span{color:var(--body);font-size:14px}
+@media(max-width:860px){.phr{grid-template-columns:repeat(2,minmax(0,1fr))}}
+</style>
+<section class="band sec"><div class="wrap">
+<h2>Tes phrases rythmiques</h2>
+<p>Dis les mots dans ta tête et joue-les avec les notes dorées de ton choix. Une phrase dure une mesure de 4 temps.</p>
+<div class="phr">
+<div class="ph1"><b>thé thé thé thé</b><span>4 noires : la plus calme</span></div>
+<div class="ph1"><b>ca-fé thé thé thé</b><span>un temps coupé en deux, au début</span></div>
+<div class="ph1"><b>thé thé ca-fé thé</b><span>le « ca-fé » au milieu</span></div>
+<div class="ph1"><b>ca-fé ca-fé sou…pe</b><span>ça bouge, puis on tient 2 temps</span></div>
+</div>
+</div></section>
+
+<style>
+.log{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:18px}
+.logc{background:var(--card);border-radius:18px;padding:18px}
+.logc h3{font-size:22px;margin-bottom:8px}
+textarea{width:100%;min-height:150px;border-radius:12px;border:2px solid var(--faint);background:var(--bg);padding:10px 12px;font-size:16px;resize:vertical}
+.cpy{margin-top:10px}
+.send li{margin-bottom:6px}
+.prog{height:12px;border-radius:6px;background:var(--faint);overflow:hidden;margin:6px 0 4px}
+.prog i{display:block;height:100%;width:0;background:var(--ok);transition:width .4s}
+@media(max-width:760px){.log{grid-template-columns:minmax(0,1fr)}}
+footer{color:var(--body);font-size:14px;text-align:center;padding:24px 16px 40px}
+</style>
+<section class="band sec" style="background:var(--paper)"><div class="wrap">
+<h2>Ton carnet de la semaine</h2>
+<p>Note ce qui a marché et ce qui a coincé. Dimanche, copie ton carnet et envoie-le-moi dans le chat avec ton enregistrement : je prépare la semaine 2 à partir de ça.</p>
+<div class="log">
+<div class="logc"><h3>Ma progression</h3><p id="pt" style="margin:0;font-weight:700">0 jour sur 6</p><div class="prog"><i id="pg"></i></div>
+<label for="nt" style="display:block;font-weight:700;margin:12px 0 6px">Mes notes</label>
+<textarea id="nt" placeholder="Ex. : jour 2, la main gauche accroche au passage Fa → Sol. Jour 3, j’ai adoré « ca-fé ca-fé sou…pe »."></textarea>
+<button type="button" class="btn cpy" id="cp">Copier mon carnet</button> <span id="cpm" role="status" style="font-weight:700;color:var(--ok)"></span></div>
+<div class="logc send"><h3>Dimanche, envoie-moi :</h3>
+<ol>
+<li><b>1 minute d’improvisation</b> enregistrée au téléphone, avec l’accompagnement ou ta main gauche.</li>
+<li><b>Ton carnet</b> (bouton « Copier mon carnet »).</li>
+<li><b>Une note sur 5</b> pour la difficulté de la semaine.</li>
+</ol>
+<p style="color:var(--body);margin:0">Je regarderai la régularité, le passage d’un accord à l’autre et si tu arrives à jouer sans t’arrêter. Ensuite, place à la semaine 2 : « Parler en rythme ».</p></div>
+</div>
+</div></section>
+<footer>Semaine 1 · parcours d’improvisation au piano · notation française</footer>
+
+<script>
+{
+const DAYS=[
+ {t:'Trois notes, une par temps',p:'Main droite : seulement Do, Mi, Sol.',l:['Joue une note sur chaque tic, au choix.','Change de note à chaque temps, sans t’arrêter.','Objectif : 4 tours de grille sans pause.']},
+ {t:'Les 5 notes',p:'Ajoute Ré et La : tu as les 5 notes dorées.',l:['Toujours une note par temps.','Quand la grille revient sur Do, termine sur un Do.','Essaie de monter, puis de descendre.']},
+ {t:'Parler en rythme',p:'Choisis une phrase rythmique (en bas de page).',l:['Joue-la en boucle sur 2 notes seulement.','Puis change les notes, garde le rythme.','Puis change de phrase à chaque accord.']},
+ {t:'Question, réponse',p:'Deux mesures qui demandent, deux qui répondent.',l:['Question (Do, Fa) : finis sur Ré ou Sol, ça reste « en l’air ».','Réponse (Sol, Do) : finis sur Do, ça « conclut ».','Recommence avec d’autres notes.']},
+ {t:'Le silence compte',p:'Jouer moins pour que ça respire.',l:['Une mesure tu joues, une mesure tu te tais.','Pendant le silence, continue de compter 1-2-3-4.','Puis essaie avec le style valse.']},
+ {t:'Ma première impro',p:'Tout ensemble, et on s’enregistre.',l:['Ta main gauche à toi si tu peux, sinon l’accompagnement.','1 minute sans t’arrêter, même si une note te déplaît.','Enregistre-toi pour dimanche.']}];
+const KEY='impro-semaine1';let st={d:[],n:''};
+try{const s=JSON.parse(localStorage.getItem(KEY)||'null');if(s&&Array.isArray(s.d))st=s}catch(e){}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(st))}catch(e){}};
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+function days(){document.getElementById('days').innerHTML=DAYS.map((d,i)=>`<article class="day${st.d[i]?' done':''}"><span class="n">Jour ${i+1}</span><h3>${esc(d.t)}</h3><p>${esc(d.p)}</p><ul>${d.l.map(x=>`<li>${esc(x)}</li>`).join('')}</ul><label class="chk"><input type="checkbox" data-d="${i}" ${st.d[i]?'checked':''}> Fait</label></article>`).join('');
+ const n=st.d.filter(Boolean).length;document.getElementById('pt').textContent=`${n} jour${n>1?'s':''} sur 6`;document.getElementById('pg').style.width=(n/6*100)+'%';}
+days();
+document.getElementById('days').addEventListener('change',e=>{const c=e.target.closest('[data-d]');if(!c)return;st.d[+c.dataset.d]=c.checked;save();days();});
+const nt=document.getElementById('nt');nt.value=st.n||'';nt.addEventListener('input',()=>{st.n=nt.value;save()});
+document.getElementById('cp').addEventListener('click',async()=>{const txt=`Carnet semaine 1 (improvisation)\nJours faits : ${DAYS.map((d,i)=>st.d[i]?'J'+(i+1)+' ✓':'J'+(i+1)+' –').join(' · ')}\nNotes : ${st.n||'(aucune)'}`;const m=document.getElementById('cpm');
+ try{await navigator.clipboard.writeText(txt);m.textContent='Copié !'}catch(e){nt.focus();m.textContent='Copie bloquée : sélectionne le texte à la main.'}});
+
+/* ---- grille + clavier ---- */
+const CH=[{n:'Do',k:['Do','Mi','Sol'],m:[48,52,55]},{n:'Fa',k:['Fa','La','Do'],m:[53,57,60]},{n:'Sol',k:['Sol','Si','Ré'],m:[55,59,62]},{n:'Do',k:['Do','Mi','Sol'],m:[48,52,55]}];
+let style=4;
+function grid(cur=-1,beat=-1){document.getElementById('grid').innerHTML=CH.map((c,i)=>`<div class="ch${i===cur?' on':''}"><b>${c.n}</b><small>${c.k.join(' · ')}</small><div class="beats">${Array.from({length:style},(_,b)=>`<i class="${i===cur&&b===beat?'now':''}"></i>`).join('')}</div></div>`).join('')}
+grid();
+const NM=['Do','Ré','Mi','Fa','Sol','La','Si'],OFF=[0,2,4,5,7,9,11],PENTA=new Set(['Do','Ré','Mi','Sol','La']);
+const W0=48, NW=17; /* white keys from C3 */
+function whiteMidi(i){return 48+Math.floor(i/7)*12+OFF[i%7]}
+let lit=new Set();
+function kb(){const w=40,h=150,W=NW*w;let s='';
+ for(let i=0;i<NW;i++){const nm=NM[i%7],m=whiteMidi(i),left=m<60;let fill='var(--card)';
+  if(lit.has(m))fill='var(--blue)';else if(!left&&PENTA.has(nm))fill='var(--gold)';else if(!left&&(nm==='Fa'||nm==='Si'))fill='var(--faint)';
+  s+=`<rect x="${i*w+1}" y="1" width="${w-2}" height="${h}" rx="5" style="fill:${fill};stroke:var(--ink)" stroke-width="1.5" data-m="${m}" class="key"/>`;
+  if(!left&&PENTA.has(nm)||lit.has(m)||m===60)s+=`<text x="${i*w+w/2}" y="${h-12}" text-anchor="middle" style="fill:${lit.has(m)?'#fff':'#1F1A2E'};font:700 12px 'Nunito Sans',Arial" pointer-events="none">${nm}</text>`;}
+ for(let i=0;i<NW-1;i++){const nm=NM[i%7];if(['Do','Ré','Fa','Sol','La'].includes(nm)){const m=whiteMidi(i)+1;s+=`<rect x="${(i+1)*w-12}" y="0" width="24" height="92" rx="3" style="fill:light-dark(#221D31,#0E0B14)" data-m="${m}" class="key"/>`}}
+ s+=`<line x1="${7*w}" x2="${7*w}" y1="${h+6}" y2="${h+20}" style="stroke:var(--body)" stroke-width="2"/><text x="${3.5*w}" y="${h+22}" text-anchor="middle" style="fill:var(--blue);font:800 13px 'Nunito Sans',Arial">main gauche</text><text x="${12*w}" y="${h+22}" text-anchor="middle" style="fill:light-dark(#8A5A00,#E3A93C);font:800 13px 'Nunito Sans',Arial">main droite (Do central →)</text>`;
+ document.getElementById('kb').innerHTML=`<svg viewBox="0 0 ${W} ${h+30}" role="img" aria-label="Clavier de Do3 à Mi5 : notes dorées Do Ré Mi Sol La pour la main droite, accord de la main gauche en bleu">${s}</svg>`;}
+kb();
+
+/* ---- audio ---- */
+let ac=null,master=null;
+function ctx(){if(!ac){ac=new (window.AudioContext||window.webkitAudioContext)();master=ac.createGain();master.gain.value=.6;const lp=ac.createBiquadFilter();lp.type='lowpass';lp.frequency.value=2600;master.connect(lp).connect(ac.destination)}if(ac.state==='suspended')ac.resume();return ac}
+const hz=m=>440*Math.pow(2,(m-69)/12);
+function tone(m,t,dur,vel){const o1=ac.createOscillator(),o2=ac.createOscillator(),g=ac.createGain();o1.type='triangle';o2.type='sine';o1.frequency.value=hz(m);o2.frequency.value=hz(m)*2;
+ const g2=ac.createGain();g2.gain.value=.25;o2.connect(g2).connect(g);o1.connect(g);g.connect(master);
+ g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(vel,t+.008);g.gain.exponentialRampToValueAtTime(vel*.35,t+.35);g.gain.exponentialRampToValueAtTime(.0001,t+dur);
+ o1.start(t);o2.start(t);o1.stop(t+dur+.05);o2.stop(t+dur+.05);}
+function tick(t,strong){const o=ac.createOscillator(),g=ac.createGain();o.type='square';o.frequency.value=strong?1500:1000;g.gain.setValueAtTime(strong?.12:.07,t);g.gain.exponentialRampToValueAtTime(.0001,t+.04);o.connect(g).connect(master);o.start(t);o.stop(t+.05);}
+document.getElementById('kb').addEventListener('pointerdown',e=>{const k=e.target.closest('.key');if(!k)return;try{ctx();tone(+k.dataset.m,ac.currentTime+.01,1.4,.35)}catch(err){}});
+
+let playing=false,timer=null,next=0,step=0;const q=[];
+const tp=document.getElementById('tp'),tpo=document.getElementById('tpo'),mt=document.getElementById('mt'),pb=document.getElementById('pb');
+tp.addEventListener('input',()=>tpo.textContent=tp.value+' / min');
+function schedule(){const spb=60/+tp.value;while(next<ac.currentTime+.12){const bar=Math.floor(step/style)%4,beat=step%style,c=CH[bar];
+  if(style===4){if(beat===0)c.m.forEach(m=>tone(m,next,spb*4,.22));}
+  else{if(beat===0)tone(c.m[0]-12,next,spb*1.2,.32);else c.m.forEach(m=>tone(m,next,spb*.8,.16));}
+  if(mt.checked)tick(next,beat===0);
+  q.push({t:next,bar,beat});next+=spb;step++;}}
+function draw(){if(!playing)return;while(q.length&&q[0].t<=ac.currentTime){const e=q.shift();grid(e.bar,e.beat);lit=new Set(CH[e.bar].m);kb();}requestAnimationFrame(draw)}
+function start(){try{ctx()}catch(e){pb.textContent='Son indisponible';return}playing=true;step=0;q.length=0;next=ac.currentTime+.15;schedule();timer=setInterval(schedule,25);requestAnimationFrame(draw);pb.textContent='■ Arrêter';}
+function stop(){playing=false;clearInterval(timer);q.length=0;lit=new Set();kb();grid();pb.textContent='▶ Lancer';}
+pb.addEventListener('click',()=>playing?stop():start());
+document.querySelectorAll('[data-st]').forEach(b=>b.addEventListener('click',()=>{style=+b.dataset.st;document.querySelectorAll('[data-st]').forEach(x=>x.setAttribute('aria-pressed',x===b));const was=playing;if(was)stop();grid();if(was)start();}));
+}
+</script>
+</body>
+</html>
