@@ -65,7 +65,7 @@ button:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid var(-
 <div class="row">
 <button class="btn" id="pb" type="button">▶ Écouter</button>
 <div class="seg" role="group" aria-label="Ce que l’on entend"><button type="button" data-h="lh" aria-pressed="false">Main gauche</button><button type="button" data-h="rh" aria-pressed="false">Mélodie</button><button type="button" data-h="both" aria-pressed="true">Les deux</button></div>
-<div class="seg" role="group" aria-label="Passage"><button type="button" data-r="phrase" aria-pressed="true">Mesures 1 à 12</button><button type="button" data-r="loop" aria-pressed="false">Boucle des 2 accords</button></div>
+<div class="seg" role="group" aria-label="Passage"><button type="button" data-r="phrase" aria-pressed="true">Mesures 1 à 12</button><button type="button" data-r="loop" aria-pressed="false">Boucle des 2 accords (main gauche)</button></div>
 </div>
 <div class="row">
 <div class="tempo"><label for="tp" style="font-weight:700">Tempo</label><input id="tp" type="range" min="40" max="80" step="4" value="56"><output id="tpo">56 / min</output></div>
@@ -135,6 +135,9 @@ button:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid var(-
 </div></section>
 
 <style>
+.wk2{font-weight:800;color:var(--coral);margin:0 0 4px}
+.lock{background:var(--card);border:2px dashed var(--faint);border-radius:14px;padding:12px 16px;font-weight:700;margin:6px 0 16px;max-width:70ch}
+#impz.locked{opacity:.4;filter:grayscale(1);pointer-events:none;user-select:none}
 .imp{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:20px;align-items:center}
 .imp ol{margin:0;padding-left:20px}
 .imp li{margin-bottom:6px}
@@ -146,8 +149,10 @@ button:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid var(-
 footer{color:var(--body);font-size:14px;text-align:center;padding:24px 16px 40px}
 </style>
 <section class="band sec" style="background:var(--paper)"><div class="wrap">
+<p class="wk2">Étape 8 · pour la fin</p>
 <h2>Improviser sur la Gymnopédie</h2>
-<p class="intro">C’est le lien avec ton parcours : la boucle Sol 7M – Ré 7M est un décor parfait. Comme en semaine 1, il y a 5 notes « sans fausse note », mais cette fois en Ré.</p>
+<p class="lock" id="lock">🔒 Garde cette partie pour plus tard : d’abord, apprends le morceau (étapes 1 à 7). Elle s’ouvrira quand les 7 premières étapes seront cochées.</p>
+<div id="impz"><p class="intro">Tu connais maintenant le morceau : à toi de le réinventer. La boucle Sol 7M – Ré 7M devient ton décor. Comme en semaine 1, il y a 5 notes « sans fausse note », mais cette fois en Ré.</p>
 <div class="imp">
 <ol>
 <li>Lance <b>« Boucle des 2 accords »</b> avec <b>« Main gauche »</b>.</li>
@@ -157,7 +162,7 @@ footer{color:var(--body);font-size:14px;text-align:center;padding:24px 16px 40px
 </ol>
 <div class="kbw"><div id="kb"></div><div class="lg2"><span><i style="background:var(--gold)"></i>Les 5 notes de l’impro (Ré pentatonique)</span><span><i style="background:var(--blue)"></i>L’accord de la main gauche</span></div></div>
 </div>
-</div></section>
+</div></div></section>
 <footer>La suite (mesures 13 et plus) : envoie-moi une photo de ta partition et je l’ajoute ici. Erik Satie, Gymnopédie n°1 (1888), œuvre du domaine public.</footer>
 
 <script>
@@ -165,7 +170,7 @@ footer{color:var(--body);font-size:14px;text-align:center;padding:24px 16px 40px
 const D={"mel": {"1": [], "2": [], "3": [], "4": [], "5": [[1, 1, 78], [2, 1, 81]], "6": [[0, 1, 79], [1, 1, 78], [2, 1, 73]], "7": [[0, 1, 71], [1, 1, 73], [2, 1, 74]], "8": [[0, 3, 69]], "9": [[0, 12, 66]], "10": [], "11": [], "12": []}, "lh": {"1": [43, [59, 62, 66]], "2": [38, [57, 61, 66]], "3": [43, [59, 62, 66]], "4": [38, [57, 61, 66]], "5": [43, [59, 62, 66]], "6": [38, [57, 61, 66]], "7": [43, [59, 62, 66]], "8": [38, [57, 61, 66]], "9": [43, [59, 62, 66]], "10": [38, [57, 61, 66]], "11": [43, [59, 62, 66]], "12": [38, [57, 61, 66]]}};
 const STEPS=[
  ['Semaine 2','Écouter et compter','Lance « Les deux » à 56 et compte « 1 – 2 – 3 » à voix haute. Repère où la mélodie commence (mesure 5, sur le temps 2).'],
- ['Semaine 2','Main gauche simplifiée','Joue seulement les accords, sur le temps 2 : Si-Ré-Fa♯ puis La-Do♯-Fa♯ (doigts 5-3-1). Tiens-les jusqu’au bout de la mesure.'],
+ ['Semaine 2','Main gauche simplifiée','Joue seulement les accords, sur le temps 2 : Si-Ré-Fa♯ puis La-Do♯-Fa♯ (doigts 5-3-1). Tiens-les jusqu’au bout de la mesure. Astuce : lance « Boucle des 2 accords » et joue en même temps.'],
  ['Semaine 3','Main gauche complète','Ajoute la basse sur le temps 1 (Sol grave, puis Ré grave, doigt 5), puis saute vers l’accord. Commence à 40.'],
  ['Semaine 3','Mélodie, mesures 5 à 8','Main droite seule, en disant « chut thé thé | thé thé thé | thé thé thé | sou……pe ». Puis avec le nom des notes.'],
  ['Semaine 3','Mélodie, mesures 9 à 12','Le Fa♯ tenu 12 temps : compte 1-2-3 quatre fois sans relâcher la touche.'],
@@ -175,7 +180,7 @@ const STEPS=[
 const KEY='gymno1';let st={d:[]};try{const s=JSON.parse(localStorage.getItem(KEY)||'null');if(s&&Array.isArray(s.d))st=s}catch(e){}
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(st))}catch(e){}};
 function steps(){document.getElementById('steps').innerHTML=STEPS.map((x,i)=>`<label class="st${st.d[i]?' done':''}"><input type="checkbox" data-i="${i}" ${st.d[i]?'checked':''}><div><span class="wk">${x[0]}</span><h3>${i+1}. ${x[1]}</h3><p>${x[2]}</p></div></label>`).join('');
- const n=st.d.filter(Boolean).length;document.getElementById('pt').textContent=`${n} étape${n>1?'s':''} sur 8`;document.getElementById('pg').style.width=(n/8*100)+'%';}
+ const n=st.d.filter(Boolean).length;const ok7=[0,1,2,3,4,5,6].every(i=>st.d[i]);document.getElementById('impz').classList.toggle('locked',!ok7);document.getElementById('impz').setAttribute('aria-disabled',String(!ok7));document.getElementById('lock').hidden=ok7;document.getElementById('pt').textContent=`${n} étape${n>1?'s':''} sur 8`;document.getElementById('pg').style.width=(n/8*100)+'%';}
 steps();document.getElementById('steps').addEventListener('change',e=>{const c=e.target.closest('[data-i]');if(!c)return;st.d[+c.dataset.i]=c.checked;save();steps();});
 
 /* keyboard: G2..A5 */
