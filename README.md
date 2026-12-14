@@ -10,6 +10,8 @@ Application web pour s'entraîner au solfège quand on débute le piano (notatio
 
 **Leçons d’improvisation** (`lecons/`) : une leçon par semaine, avec accompagnement en boucle à la main gauche, clavier interactif, exercices du jour et carnet de pratique. Semaine 1 : improviser sans fausse note.
 
+**Morceaux** (`morceaux/`) : Gymnopédie n°1 de Satie, mesures 1 à 12, partition annotée (mots, noms des notes), écoute main gauche / mélodie, étapes et improvisation sur la boucle Sol 7M – Ré 7M.
+
 On clique sa réponse, on vérifie, et on peut écouter chaque rythme. Une version à imprimer avec corrigé est fournie : `fiches-solfege.pdf`.
 
 Un seul fichier `index.html`, sans installation. Pour l'utiliser en ligne : Settings → Pages → branche `main`.
